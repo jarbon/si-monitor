@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"node dev/build.mjs","test":"python3 -m unittest discover -s tests && node tests/mcp.mjs"},"dependencies":{"@modelcontextprotocol/ext-apps":"2.2.0","@modelcontextprotocol/sdk":"1.32.3","zod":"^4.3.0","esbuild":"^0.28.0"}}

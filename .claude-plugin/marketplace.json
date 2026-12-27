@@ -1,0 +1,16 @@
+{
+  "name": "testsi",
+  "owner": {
+    "name": "Testing Superintelligence"
+  },
+  "plugins": [
+    {
+      "name": "testsi",
+      "source": "./plugin",
+      "description": "SI Monitor for Codex and Claude Code"
+    }
+  ],
+  "metadata": {
+    "description": "SI Monitor for Testing Superintelligence"
+  }
+}

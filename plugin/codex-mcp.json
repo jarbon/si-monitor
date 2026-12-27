@@ -1,0 +1,1 @@
+{"mcpServers":{"testsi":{"command":"node","cwd":".","args":["./bin/server.cjs"]}}}

@@ -1,0 +1,16 @@
+{
+  "name": "testsi",
+  "version": "0.1.1",
+  "description": "SI Monitor for Testing Superintelligence. Monitor frontier labs and investigate Dante\u2019s Reversal.",
+  "mcpServers": {
+    "testsi": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/server.cjs"
+      ]
+    }
+  },
+  "author": {
+    "name": "Testing Superintelligence"
+  }
+}
