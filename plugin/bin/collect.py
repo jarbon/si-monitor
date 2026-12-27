@@ -1,5 +1,5 @@
 from html.parser import HTMLParser
-import hashlib, re, datetime, subprocess, json
+import hashlib, re, datetime, json, http.client, time
 from urllib.parse import urljoin,urlsplit
 from xml.etree import ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -75,8 +75,29 @@ def parse(name,raw):
                 if title:rows.append(dict(title=title,url=url,date=stamp))
     if len(rows)<2:raise ValueError('Index changed or incomplete')
     return rows
+def fetch(url):
+    target=urlsplit(url)
+    if not safe(url) or url not in SOURCES.values():
+        raise ValueError('Unexpected source')
+    connection=http.client.HTTPSConnection(target.hostname, timeout=23)
+    try:
+        connection.request('GET', target.path or '/',headers={'User-Agent':'SI-Monitor/0.1.2'})
+        with connection.getresponse() as response:
+            if response.status!=200:
+                raise ValueError('Source HTTP '+str(response.status))
+            raw=response.read(6000001)
+            if len(raw)>6000000:
+                raise ValueError('Source too large')
+            return raw
+    finally:
+        connection.close()
+
 def get(name):
-    raw=subprocess.check_output(['/usr/bin/curl','-q','-fsS','--compressed','--proto','=https','--max-time','23','--max-filesize','6000000','--retry','1','--retry-max-time','26',SOURCES[name]],timeout=52,stderr=subprocess.PIPE,env={'PATH':'/usr/bin:/bin'})
+    try:
+        raw=fetch(SOURCES[name])
+    except (OSError,http.client.HTTPException):
+        time.sleep(1)
+        raw=fetch(SOURCES[name])
     return parse(name,raw),hashlib.sha256(raw).hexdigest()
 def key(r):
     return json.dumps([r['lab'],r['title'],r['date'],r['internal']]) if 'lab'in r else r['url']

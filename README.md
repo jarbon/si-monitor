@@ -1,7 +1,7 @@
 # SI Monitor 0.1.2
 Testing Superintelligence · Codex and Claude Code · macOS
 
-Say **monitor** in a new session. With other monitoring tools in the same conversation, say **monitor superintelligence**. The Claude Code skill is `/testsi:monitor`. Agent selection is contextual. If the host asks, allow this plugin’s local tools. A terminal fallback is `./plugin/bin/testsi monitor`. This build uses Node 20+ on PATH and /usr/bin/python3 (3.9+ with the Mac developer tools), curl and launchd. No API key or npm install is needed to run the built plugin.
+Say **monitor** in a new session. With other monitoring tools in the same conversation, say **monitor superintelligence**. The Claude Code skill is `/testsi:monitor`. Agent selection is contextual. If the host asks, allow this plugin’s local tools. A terminal fallback is `./plugin/bin/testsi monitor`. This build uses Node 20+ on PATH and /usr/bin/python3 (3.9+ with the Mac developer tools) and launchd. No API key or npm install is needed to run the built plugin.
 
 ![SI Monitor](frontier.png)
 
