@@ -12,10 +12,15 @@ with sync_playwright() as pw:
  const m=evt.data;const send=v=>evt.source.postMessage({jsonrpc:'2.0',...v},'*')
  if(m.method==='ui/initialize') send({id:m.id,result:{protocolVersion:m.params.protocolVersion,hostInfo:{name:'test',version:'1'},hostCapabilities:{serverTools:{}},hostContext:{theme:'light'}}})
  if(m.method==='ui/notifications/initialized')send({method:'ui/notifications/tool-result',params:result})
+ if(m.method==='ui/open-link'){window.opened=m.params.url;send({id:m.id,result:{}})}
  if(m.method==='tools/call'){window.called=m.params.name;send({id:m.id,result})}
  });document.querySelector('iframe').srcdoc=html
  }""",[(TMP/'si-bridge.html').read_text(),json.loads((TMP/'si-bridge.json').read_text())])
  f=t.frame_locator('iframe');f.get_by_text('Source health',exact=True).first.wait_for(timeout=5000)
  f.locator('#reload').click(timeout=3000);t.wait_for_function("window.called==='si_status'",timeout=3000)
+ if f.locator('a.entry').count():
+  f.locator('a.entry').first.click(timeout=3000)
+  t.wait_for_function("window.opened?.startsWith('https://')",timeout=3000)
+  print("Host link passed")
  assert not errors,errors
  print('MCP Apps sandbox handshake, view and refresh passed')

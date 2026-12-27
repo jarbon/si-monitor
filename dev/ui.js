@@ -1,4 +1,4 @@
-import {App} from '@modelcontextprotocol/ext-apps'
+import {App} from './bridge.js'
 let data,tab=0,lab='OpenAI',feed='All',mode='Latest',example=true,sparse=false,record=false,app
 const $=x=>document.querySelector(x),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const when=s=>s?new Date(s).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—'
@@ -70,7 +70,7 @@ $('#reload').onclick=async()=>{
 }
 if(window.SNAPSHOT){data=window.SNAPSHOT;example=!data.series;render()}
 else{
- app=new App({name:'SI Monitor',version:'0.1.1'})
+ app=new App({name:'SI Monitor',version:'0.1.2'})
  app.ontoolresult=accept
  app.connect().catch(e=>$('#msg').textContent=e.message)
  document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){e.preventDefault();app.openLink({url:a.href}).catch(()=>$('#msg').textContent=a.href)}})
