@@ -4,16 +4,13 @@
   "description": "SI Monitor for Testing Superintelligence. Monitor frontier labs and investigate Dante’s Reversal.",
   "mcpServers": {
     "testsi": {
-      "command": "node",
-      "args": [
-        "${CLAUDE_PLUGIN_ROOT}/bin/server.cjs"
-      ]
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/start.sh",
+      "args": []
     }
   },
   "author": {
     "name": "Testing Superintelligence"
   },
-  "icon": "./owl.png",
   "homepage": "https://testerssi.com/#si-monitor",
   "repository": "https://github.com/jarbon/si-monitor",
   "license": "MIT"

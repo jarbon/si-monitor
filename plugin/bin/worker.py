@@ -17,7 +17,7 @@ def atomic(p,b):
     tmp.write_bytes(b);tmp.replace(p)
 def sync():
     dest=ROOT/'engine';dest.mkdir(exist_ok=True)
-    for f in ('worker.py','collect.py','reversal.py','view.html','example.json'):
+    for f in ('worker.py','collect.py','reversal.py','view.html','dashboard.js','example.json'):
         if BIN!=dest:atomic(dest/f,(BIN/f).read_bytes())
 def active():
     return subprocess.run(['/bin/launchctl','print',TARGET],capture_output=True).returncode==0
@@ -68,7 +68,7 @@ def state(db):
                 file=str(ROOT/'dashboard.html'),example=analyze(json.loads((BIN/'example.json').read_text())),
                 series=json.loads(saved.read_text()) if saved.exists() else None)
 def write_view(s):
-    view=(BIN/'view.html').read_text()
+    view=(BIN/'view.html').read_text().replace('APP_JS',(BIN/'dashboard.js').read_text(),1)
     atomic(ROOT/'dashboard.html',view.replace('<!--SNAPSHOT-->','<script>window.SNAPSHOT='+json.dumps(s).replace('<',r'\u003c')+'</script>').encode())
 def run(cmd,packet=None):
     ROOT.mkdir(parents=True,exist_ok=True)

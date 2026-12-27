@@ -69,7 +69,8 @@ function handle(method,params) {
  case 'resources/templates/list': return {resourceTemplates:[]}
  case 'resources/read':
    if (params.uri!==uri) fail(-32002,'Unknown resource')
-   return {contents:[{uri,mimeType:resource.mimeType,text:readFileSync(join(__dirname,'view.html'),'utf8'),
+   return {contents:[{uri,mimeType:resource.mimeType,text:readFileSync(join(__dirname,'view.html'),'utf8')
+       .replace('APP_JS',()=>readFileSync(join(__dirname,'dashboard.js'),'utf8')),
      _meta:{ui:{prefersBorder:false,csp:{connectDomains:[],resourceDomains:[]}}}}]}
  default: fail(-32601,'Unknown method')
  }
