@@ -8,6 +8,13 @@ await c.connect(new StdioClientTransport({command:process.execPath,args:[root+'/
 try{
 const {tools}=await c.listTools()
 assert.equal(tools.length,5)
+await c.ping()
+assert.equal((await c.listResources()).resources.length,1)
+assert.deepEqual((await c.listResourceTemplates()).resourceTemplates,[])
+await assert.rejects(c.readResource({uri:'file:///dev/null'}),/Unknown resource/)
+await assert.rejects(c.callTool({name:'unknown',arguments:{}}),/Invalid tool/)
+await assert.rejects(c.callTool({name:'si_monitor',arguments:{unexpected:true}}),/No arguments expected/)
+await assert.rejects(c.callTool({name:'si_analyze',arguments:{packet:[]}}),/Expected a packet/)
 const uri=tools.find(x=>x.name==='si_monitor')._meta.ui.resourceUri
 const view=(await c.readResource({uri})).contents[0]
 assert.match(view.mimeType,/mcp-app/)

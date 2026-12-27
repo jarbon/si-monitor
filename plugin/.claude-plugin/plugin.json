@@ -1,7 +1,7 @@
 {
   "name": "testsi",
-  "version": "0.1.1",
-  "description": "SI Monitor for Testing Superintelligence. Monitor frontier labs and investigate Dante\u2019s Reversal.",
+  "version": "0.1.2",
+  "description": "SI Monitor for Testing Superintelligence. Monitor frontier labs and investigate Dante’s Reversal.",
   "mcpServers": {
     "testsi": {
       "command": "node",
@@ -12,5 +12,8 @@
   },
   "author": {
     "name": "Testing Superintelligence"
-  }
+  },
+  "icon": "./owl.png",
+  "homepage": "https://testerssi.com/#si-monitor",
+  "repository": "https://github.com/jarbon/si-monitor"
 }

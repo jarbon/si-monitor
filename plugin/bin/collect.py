@@ -76,7 +76,7 @@ def parse(name,raw):
     if len(rows)<2:raise ValueError('Index changed or incomplete')
     return rows
 def get(name):
-    raw=subprocess.check_output(['/usr/bin/curl','-q','-fsS','--compressed','--proto','=https','--max-time','23','--max-filesize','6000000','--retry','1','--retry-max-time','26',SOURCES[name]],timeout=52,stderr=subprocess.PIPE)
+    raw=subprocess.check_output(['/usr/bin/curl','-q','-fsS','--compressed','--proto','=https','--max-time','23','--max-filesize','6000000','--retry','1','--retry-max-time','26',SOURCES[name]],timeout=52,stderr=subprocess.PIPE,env={'PATH':'/usr/bin:/bin'})
     return parse(name,raw),hashlib.sha256(raw).hexdigest()
 def key(r):
     return json.dumps([r['lab'],r['title'],r['date'],r['internal']]) if 'lab'in r else r['url']

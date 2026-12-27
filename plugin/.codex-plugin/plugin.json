@@ -1,1 +1,23 @@
-{"name":"testsi","version":"0.1.1","description":"SI Monitor for Testing Superintelligence. Monitor frontier labs and investigate Dante’s Reversal.","skills":"./skills/","mcpServers":"./codex-mcp.json","interface":{"displayName":"SI Monitor","shortDescription":"Monitor frontier labs and test Dante’s Reversal","category":"Developer Tools","capabilities":["Interactive","Read","Write","Visualization"],"defaultPrompt":["Monitor","Show SI Monitor","Test Dante’s Reversal"]}}
+{
+  "name": "testsi",
+  "version": "0.1.2",
+  "description": "SI Monitor for Testing Superintelligence. Monitor frontier labs and investigate Dante’s Reversal.",
+  "skills": "./skills/",
+  "mcpServers": "./codex-mcp.json",
+  "interface": {
+    "displayName": "SI Monitor",
+    "shortDescription": "Monitor frontier labs and test Dante’s Reversal",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write",
+      "Visualization"
+    ],
+    "defaultPrompt": [
+      "Monitor",
+      "Show SI Monitor",
+      "Test Dante’s Reversal"
+    ]
+  }
+}

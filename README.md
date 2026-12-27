@@ -1,4 +1,4 @@
-# SI Monitor 0.1.1
+# SI Monitor 0.1.2
 Testing Superintelligence · Codex and Claude Code · macOS
 
 Say **monitor** in a new session. With other monitoring tools in the same conversation, say **monitor superintelligence**. The Claude Code skill is `/testsi:monitor`. Agent selection is contextual. If the host asks, allow this plugin’s local tools. A terminal fallback is `./plugin/bin/testsi monitor`. This build uses Node 20+ on PATH and /usr/bin/python3 (3.9+ with the Mac developer tools), curl and launchd. No API key or npm install is needed to run the built plugin.
@@ -66,4 +66,4 @@ Verify with `codex mcp get testsi` and `claude mcp get plugin:testsi:testsi`. To
 
 ## Development
 
-Sources are in dev/ and plugin/bin/. The owl is a rendering of the book's existing back panel. Run npm ci and npm run build to bundle the MCP server and Apps resource. npm test checks measurement rejection, two turns, source failures, monitoring input and the MCP protocol. tests/ui.py checks the local dashboard at 375 and 1060 pixels with Python Playwright and Chrome after a real baseline. For the sandbox harness use an isolated test account without private data. Run node tests/mcp.mjs plugin si_status "$TMPDIR/si-bridge" then python3 tests/bridge.py. This README describes the delivered version.
+Sources are in dev/ and plugin/bin/. The owl is a rendering of the book's existing back panel. Run npm ci and npm run build to bundle the Apps resource. The MCP server runs directly from plugin/bin/server.cjs. npm test checks measurement rejection, two turns, source failures, monitoring input and the MCP protocol. tests/ui.py checks the local dashboard at 375 and 1060 pixels with Python Playwright and Chrome after a real baseline. For the sandbox harness use an isolated test account without private data. Run node tests/mcp.mjs plugin si_status "$TMPDIR/si-bridge" then python3 tests/bridge.py. This README describes the delivered version.
