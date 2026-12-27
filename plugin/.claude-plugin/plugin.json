@@ -15,5 +15,6 @@
   },
   "icon": "./owl.png",
   "homepage": "https://testerssi.com/#si-monitor",
-  "repository": "https://github.com/jarbon/si-monitor"
+  "repository": "https://github.com/jarbon/si-monitor",
+  "license": "MIT"
 }
